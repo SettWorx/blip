@@ -20,6 +20,7 @@ internal static class Program
             location = Path.TrimEndingDirectorySeparator(Path.GetFullPath(location));
             if (location.Contains('"') || location == Path.GetPathRoot(location)) throw new IOException("Choose a folder within the drive.");
             FleetLink.Forwarder.UserData.Migrate();
+            if (!PreviousInstall.OfferReplacement(AppName, "Blip", "FleetLink.exe", quiet)) return 0;
             if (File.Exists(Path.Combine(location, "Update.exe")) && File.Exists(Path.Combine(location, "current", "FleetLink.exe")))
                 throw new IOException("Your settings have been prepared for Blip. Quit and uninstall the old copy from Windows Installed apps, then run this Setup again.");
             if (Directory.Exists(location) && Directory.EnumerateFileSystemEntries(location).Any() &&
