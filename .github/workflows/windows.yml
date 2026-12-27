@@ -45,7 +45,7 @@ jobs:
           $legacy = Join-Path $env:LOCALAPPDATA 'FleetLinkForwarder'
           $null = New-Item -ItemType Directory -Path $legacy -Force
           Set-Content (Join-Path $legacy 'install-smoke-marker') 'keep'
-          $app = Start-Process package/FleetLink.exe -ArgumentList '--smoke-test' -PassThru
+          $app = Start-Process package/Blip.exe -ArgumentList '--smoke-test' -PassThru
           try {
             if (-not $app.WaitForExit(30000)) { throw "The FleetLink tray app did not open" }
             if ($app.ExitCode -ne 0) { throw "FleetLink exited with code $($app.ExitCode)" }
@@ -69,7 +69,7 @@ jobs:
           $msiBuild = ([int]$Matches[3] * 100) + $sequence
           $msiVersion = "$($Matches[1]).$($Matches[2]).$msiBuild"
           Write-Host "Packaging $env:RC_VERSION with MSI product version $msiVersion"
-          vpk pack --packId Blip --packTitle Blip --packAuthors SettWorx --packVersion $env:RC_VERSION --packDir package --mainExe FleetLink.exe --channel org-rc --msi --instLocation PerMachine --runtime win-x64 --icon Forwarder/Assets/FleetLink.ico --msiVersion $msiVersion
+          vpk pack --packId SettWorx.Blip --packTitle Blip --packAuthors SettWorx --packVersion $env:RC_VERSION --packDir package --mainExe Blip.exe --channel blip --msi --instLocation PerMachine --runtime win-x64 --icon Forwarder/Assets/FleetLink.ico --msiVersion $msiVersion
       - name: Package Blip Setup with a folder picker
         shell: pwsh
         run: |
@@ -92,7 +92,7 @@ jobs:
           }
           if ($install.ExitCode -ne 0 -and (Test-Path $installLog)) { Get-Content $installLog -Tail 100 }
           if ($install.ExitCode -ne 0) { throw "Blip Setup exited with code $($install.ExitCode)" }
-          $exe = Join-Path $installRoot 'current/FleetLink.exe'
+          $exe = Join-Path $installRoot 'current/Blip.exe'
           $app = Start-Process $exe -ArgumentList '--smoke-test' -PassThru
           try {
             if (-not $app.WaitForExit(30000)) { throw "Installed Blip did not open" }
@@ -103,7 +103,7 @@ jobs:
           } finally {
             if (-not $app.HasExited) { $app.Kill() }
           }
-          Copy-Item Releases/*-full.nupkg,Releases/releases.org-rc.json -Destination installer
+          Copy-Item Releases/*-full.nupkg,Releases/releases.blip.json -Destination installer
           Rename-Item installer/BlipSetup.exe Blip-Setup.exe
       - uses: actions/upload-artifact@v4
         with:
@@ -111,7 +111,7 @@ jobs:
           path: |
             installer/Blip-Setup.exe
             installer/*-full.nupkg
-            installer/releases.org-rc.json
+            installer/releases.blip.json
           if-no-files-found: error
           retention-days: 14
   release:
@@ -132,7 +132,7 @@ jobs:
           RC_VERSION: ${{ inputs.version }}
         run: |
           set -eu
-          test -s release/releases.org-rc.json
+          test -s release/releases.blip.json
           test -s release/*-Setup.exe
           test -s release/*-full.nupkg
           release_kind=()

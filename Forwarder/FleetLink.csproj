@@ -5,6 +5,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <StartupObject>FleetLink.Forwarder.Program</StartupObject>
     <Product>Blip</Product>
+    <AssemblyName>Blip</AssemblyName>
     <Company>SettWorx</Company>
     <ApplicationIcon>Assets/FleetLink.ico</ApplicationIcon>
     <Version>0.3.0</Version>
