@@ -18,7 +18,7 @@ public partial class App
     {
         var testDirectory = Environment.GetEnvironmentVariable("BLIP_UPDATE_TEST_DIRECTORY");
         IUpdateSource source = string.IsNullOrWhiteSpace(testDirectory)
-            ? new GithubSource("https://github.com/dembadger/star-citizen-fleetlink", null, true)
+            ? new GithubSource("https://github.com/SettWorx/star-citizen-fleetlink", null, true)
             : new SimpleFileSource(new DirectoryInfo(testDirectory));
         updates = new UpdateManager(source);
         if (!updates.IsInstalled) return;
@@ -53,7 +53,8 @@ public partial class App
                     readyUpdate = asset;
                     item.Text = $"Restart to update Blip to {asset.Version}";
                     item.Visible = true;
-                    tray?.ShowBalloonTip(5000, "Blip update ready", "Use the tray menu to restart and apply it.", Forms.ToolTipIcon.Info);
+                    settings?.ShowHostUpdate($"Blip {asset.Version} is ready to install.", RestartToUpdateAsync);
+                    tray?.ShowBalloonTip(5000, "Blip update ready", "Restart from the Blip window or tray menu to apply it.", Forms.ToolTipIcon.Info);
                     return;
                 }
                 catch (Exception error) when (!token.IsCancellationRequested)
