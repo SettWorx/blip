@@ -4,7 +4,7 @@ A Windows tray app that sends local Star Citizen or simulator telemetry to the K
 
 ## Get started
 
-1. If you use the old Forwarder ZIP, choose **Quit** in its tray menu first. Download Blip's Windows x64 Setup.exe from [Releases](https://github.com/SettWorx/star-citizen-fleetlink/releases) and run it. Blip uses the same Windows-user settings and pairing as the ZIP.
+1. If you use the old Forwarder ZIP, choose **Quit** in its tray menu first. Download Blip's Windows x64 Setup.exe from [Releases](https://github.com/SettWorx/blip/releases) and run it. Blip uses the same Windows-user settings and pairing as the ZIP.
 2. If you are already paired with the standalone app, the pairing carries over. For a new pairing, enter the KFSC address and choose **Find server**. On the KFSC site, open **Live → Connect your game** to generate a one-time pairing code, then enter it in the app.
 3. Click **Start sharing**. Start the game with local telemetry enabled or start the simulator. When the app reports **Sending telemetry to FleetLink**, check that your readings appear on the KFSC Live board.
 4. Close the settings window to keep Blip running in the tray. Its forward arrow is amber while sharing, grey while disconnected and red when sharing needs attention. Double-click it to reopen settings, or choose **Quit** to stop sharing and exit.
@@ -14,6 +14,24 @@ Blip can resume previously enabled sharing on startup. Use **Pause org sharing**
 ## Blip updates
 
 Installed copies check for app updates on startup and every four hours. Blip downloads available updates in the background and offers **Restart to update Blip** in the tray. A portable Actions build can still run from its extracted folder.
+
+## Package Blip Setup with organisation defaults
+
+1. Download `Blip-Setup.exe` from [Blip releases](https://github.com/SettWorx/blip/releases).
+2. In the same folder, create a UTF-8 file named `fleetlink-org.json`. Replace these example URLs with your organisation's URLs.
+
+   ```json
+   {
+     "websiteUrl": "https://fleet.example.org/",
+     "serverUrl": "https://api.fleet.example.org/"
+   }
+   ```
+
+3. Put both files at the same level in a ZIP. Publish that ZIP on your organisation's download page. Users extract the ZIP before running Setup.
+
+`websiteUrl` is the destination of **Open website** in FleetLink's pairing guide. `serverUrl` prefills **Server address**. Either field can be omitted. Use HTTPS for hosted URLs. HTTP is accepted for loopback testing.
+
+Setup imports the defaults into FleetLink's per-user settings. Existing profiles, saved server addresses and pairings take precedence. Members still sign in on the website and generate a one-time pairing code. Keep codes, passphrases and tokens out of the JSON. Installed copies continue to receive app updates from the standard Blip release feed.
 
 ## Live fleet discovery
 

@@ -18,7 +18,7 @@ public partial class App
     {
         var testDirectory = Environment.GetEnvironmentVariable("BLIP_UPDATE_TEST_DIRECTORY");
         IUpdateSource source = string.IsNullOrWhiteSpace(testDirectory)
-            ? new GithubSource("https://github.com/SettWorx/star-citizen-fleetlink", null, true)
+            ? new GithubSource("https://github.com/SettWorx/blip", null, true)
             : new SimpleFileSource(new DirectoryInfo(testDirectory));
         updates = new UpdateManager(source);
         if (!updates.IsInstalled) return;
