@@ -4,7 +4,7 @@ A Windows tray app that sends local Star Citizen or simulator telemetry to the K
 
 ## Get started
 
-1. If you use the old Forwarder ZIP, choose **Quit** in its tray menu first. Download Blip's Windows x64 Setup.exe from [Releases](https://github.com/SettWorx/star-citizen-fleetlink/releases) and run it. Blip uses the same Windows-user settings and pairing as the ZIP.
+1. If you use the old Forwarder ZIP, choose **Quit** in its tray menu first. Download Blip's Windows x64 Setup.exe from [Releases](https://github.com/SettWorx/blip/releases) and run it. Blip uses the same Windows-user settings and pairing as the ZIP.
 2. If you are already paired with the standalone app, the pairing carries over. For a new pairing, enter the KFSC address and choose **Find server**. On the KFSC site, open **Live → Connect your game** to generate a one-time pairing code, then enter it in the app.
 3. Click **Start sharing**. Start the game with local telemetry enabled or start the simulator. When the app reports **Sending telemetry to FleetLink**, check that your readings appear on the KFSC Live board.
 4. Close the settings window to keep Blip running in the tray. Its forward arrow is amber while sharing, grey while disconnected and red when sharing needs attention. Double-click it to reopen settings, or choose **Quit** to stop sharing and exit.
