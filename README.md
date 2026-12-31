@@ -15,6 +15,24 @@ Blip can resume previously enabled sharing on startup. Use **Pause org sharing**
 
 Installed copies check for app updates on startup and every four hours. Blip downloads available updates in the background and offers **Restart to update Blip** in the tray. A portable Actions build can still run from its extracted folder.
 
+## Package Blip Setup with organisation defaults
+
+1. Download `Blip-Setup.exe` from [Blip releases](https://github.com/SettWorx/blip/releases).
+2. In the same folder, create a UTF-8 file named `fleetlink-org.json`. Replace these example URLs with your organisation's URLs.
+
+   ```json
+   {
+     "websiteUrl": "https://fleet.example.org/",
+     "serverUrl": "https://api.fleet.example.org/"
+   }
+   ```
+
+3. Put both files at the same level in a ZIP. Publish that ZIP on your organisation's download page. Users extract the ZIP before running Setup.
+
+`websiteUrl` is the destination of **Open website** in FleetLink's pairing guide. `serverUrl` prefills **Server address**. Either field can be omitted. Use HTTPS for hosted URLs. HTTP is accepted for loopback testing.
+
+Setup imports the defaults into FleetLink's per-user settings. Existing profiles, saved server addresses and pairings take precedence. Members still sign in on the website and generate a one-time pairing code. Keep codes, passphrases and tokens out of the JSON. Installed copies continue to receive app updates from the standard Blip release feed.
+
 ## Live fleet discovery
 
 When your server has enabled fleet discovery, choose **Check for live fleets** to see the operations visible to your paired account. Select **Notify me when fleets become available** to check in the background and get tray notifications while the window is closed. Discovery works with the game closed and sharing paused.
