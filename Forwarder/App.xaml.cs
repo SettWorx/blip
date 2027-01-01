@@ -21,10 +21,12 @@ public partial class App : System.Windows.Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        var background = e.Args.Contains(StartWithWindows.BackgroundArgument, StringComparer.Ordinal);
         instance = new Mutex(true, "Local\\FleetLinkForwarder.Pairing", out var first);
         if (!first)
         {
-            System.Windows.MessageBox.Show("FleetLink is already running. Open it from the system tray.");
+            if (!background)
+                System.Windows.MessageBox.Show("FleetLink is already running. Open it from the system tray.");
             Shutdown();
             return;
         }
@@ -64,6 +66,7 @@ public partial class App : System.Windows.Application
                 if (panel.WindowState == WindowState.Minimized) panel.WindowState = WindowState.Normal;
                 panel.Activate();
             });
+            menu.Items.Add(StartWithWindows.CreateMenuItem());
             menu.Items.Add("Quit", null, async (_, _) => await QuitAsync());
             tray = new Forms.NotifyIcon
             {
@@ -80,7 +83,7 @@ public partial class App : System.Windows.Application
             settings.FleetsAvailable += names =>
                 tray.ShowBalloonTip(5000, "FleetLink · live fleets", names, Forms.ToolTipIcon.Info);
             InitializeUpdates(menu);
-            ShowSettings();
+            if (!background) ShowSettings();
         }
         catch (Exception error)
         {
